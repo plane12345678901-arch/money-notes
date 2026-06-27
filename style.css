@@ -1,0 +1,461 @@
+:root {
+  --ink: #18222f;
+  --muted: #657386;
+  --line: #d9e0e7;
+  --mint: #37c796;
+  --blue: #3d7eff;
+  --yellow: #ffd166;
+  --pink: #ef6f8f;
+  --lavender: #8e6ce8;
+  --shadow: 0 16px 40px rgba(24, 34, 47, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 209, 102, 0.55), transparent 26rem),
+    radial-gradient(circle at top right, rgba(61, 126, 255, 0.28), transparent 25rem),
+    linear-gradient(135deg, #fffaf0 0%, #eef8ff 52%, #fff0f6 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 1.2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 0.95;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+.balance-box,
+.planner-panel,
+.calendar-panel,
+.notes-panel,
+.goal-panel,
+.stat-card {
+  border: 2px solid rgba(24, 34, 47, 0.08);
+  background: rgba(255, 253, 250, 0.9);
+  box-shadow: var(--shadow);
+}
+
+.balance-box {
+  min-width: 11rem;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: right;
+}
+
+.balance-box span,
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.balance-box strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.7rem;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.9fr) minmax(22rem, 1.35fr);
+  gap: 1rem;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto 2rem;
+}
+
+.planner-panel,
+.calendar-panel,
+.notes-panel,
+.goal-panel {
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.planner-panel,
+.stats-grid,
+.goal-panel,
+.notes-panel {
+  grid-column: 1;
+}
+
+.calendar-panel {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+.panel-heading,
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.entry-form,
+.goal-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.wide,
+.goal-form .primary-button,
+.primary-button {
+  grid-column: 1 / -1;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 0 0.75rem;
+  color: var(--ink);
+  background: #ffffff;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(61, 126, 255, 0.14);
+}
+
+.primary-button,
+.icon-button,
+.round-button {
+  min-height: 2.65rem;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 900;
+}
+
+.primary-button {
+  color: #111827;
+  background: var(--yellow);
+}
+
+.icon-button {
+  padding: 0 0.85rem;
+  color: #ffffff;
+  background: var(--pink);
+}
+
+.round-button {
+  width: 2.75rem;
+  color: #ffffff;
+  background: var(--blue);
+  font-size: 1.3rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.stat-card {
+  min-height: 5.7rem;
+  border-radius: 8px;
+  padding: 0.9rem;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.45rem;
+}
+
+.goal-form {
+  margin-bottom: 1rem;
+}
+
+.goal-progress {
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  padding: 0.85rem;
+  background: #ffffff;
+}
+
+.goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.goal-row strong {
+  font-size: 1rem;
+}
+
+.goal-row span {
+  color: var(--blue);
+  font-weight: 900;
+}
+
+.progress-track {
+  height: 1rem;
+  border-radius: 999px;
+  background: #e8edf3;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--mint), var(--yellow));
+  transition: width 0.25s ease;
+}
+
+.goal-message {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.calendar-header {
+  border-bottom: 2px dashed var(--line);
+  padding-bottom: 0.85rem;
+}
+
+.weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.weekdays {
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.day-card {
+  min-height: 6.8rem;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 0.45rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.day-card.empty {
+  border-style: dashed;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.day-number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  color: #ffffff;
+  background: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.day-total {
+  margin: 0.35rem 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.calendar-chip {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.28rem 0.35rem;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spending {
+  background: var(--pink);
+}
+
+.owed {
+  background: var(--lavender);
+}
+
+.saved {
+  background: var(--mint);
+}
+
+.notes-list {
+  display: grid;
+  gap: 0.7rem;
+  max-height: 24rem;
+  overflow: auto;
+  padding-right: 0.2rem;
+}
+
+.note-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  border-left: 0.5rem solid var(--blue);
+  border-radius: 8px;
+  padding: 0.8rem;
+  background: #ffffff;
+}
+
+.note-card.spending {
+  border-left-color: var(--pink);
+}
+
+.note-card.owed {
+  border-left-color: var(--lavender);
+}
+
+.note-card.saved {
+  border-left-color: var(--mint);
+}
+
+.note-title {
+  margin: 0;
+  font-weight: 900;
+}
+
+.note-meta {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.delete-button {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  background: var(--ink);
+  font-weight: 900;
+}
+
+.empty-state {
+  margin: 0;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.72);
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-panel,
+  .stats-grid,
+  .calendar-panel,
+  .notes-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .balance-box {
+    text-align: left;
+  }
+
+  .entry-form,
+  .goal-form,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weekdays,
+  .calendar-grid {
+    gap: 0.25rem;
+  }
+
+  .day-card {
+    min-height: 5.4rem;
+    padding: 0.3rem;
+  }
+
+  .calendar-chip {
+    font-size: 0.68rem;
+  }
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pocket Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Notes + Calendar</p>
+      <h1>Pocket Planner</h1>
+    </div>
+    <div class="balance-box">
+      <span>Left to spend</span>
+      <strong id="leftToSpend">$0.00</strong>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="planner-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Add a reminder</p>
+          <h2>Track money before it disappears</h2>
+        </div>
+        <button class="icon-button" id="clearAllBtn" title="Clear all entries" type="button">Reset</button>
+      </div>
+
+      <form id="entryForm" class="entry-form">
+        <label>
+          Who is it for?
+          <input id="person" type="text" maxlength="30" placeholder="Type your name" required>
+        </label>
+
+        <label>
+          Date
+          <input id="date" type="date" required>
+        </label>
+
+        <label>
+          Money amount
+          <input id="amount" type="number" min="0" step="0.01" placeholder="4.50" required>
+        </label>
+
+        <label>
+          Type
+          <select id="kind" required>
+            <option value="spending">Spent</option>
+            <option value="owed">Owe</option>
+            <option value="saved">Saved</option>
+          </select>
+        </label>
+
+        <label class="wide">
+          Note
+          <input id="note" type="text" maxlength="80" placeholder="Snack, game pass, borrowed lunch money..." required>
+        </label>
+
+        <button class="primary-button" type="submit">Add to calendar</button>
+      </form>
+    </section>
+
+    <section class="stats-grid" aria-label="Budget stats">
+      <article class="stat-card">
+        <span>Total spent</span>
+        <strong id="totalSpent">$0.00</strong>
+      </article>
+      <article class="stat-card">
+        <span>Total owed</span>
+        <strong id="totalOwed">$0.00</strong>
+      </article>
+      <article class="stat-card">
+        <span>Total saved</span>
+        <strong id="totalSaved">$0.00</strong>
+      </article>
+      <article class="stat-card">
+        <span>Notes made</span>
+        <strong id="noteCount">0</strong>
+      </article>
+    </section>
+
+    <section class="goal-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Savings goal</p>
+          <h2>Pick something worth saving for</h2>
+        </div>
+        <button class="icon-button" id="clearGoalBtn" title="Clear savings goal" type="button">Clear</button>
+      </div>
+
+      <form id="goalForm" class="goal-form">
+        <label>
+          Goal name
+          <input id="goalName" type="text" maxlength="40" placeholder="New bike, game, shoes..." required>
+        </label>
+        <label>
+          Target amount
+          <input id="goalAmount" type="number" min="1" step="0.01" placeholder="50.00" required>
+        </label>
+        <button class="primary-button" type="submit">Save goal</button>
+      </form>
+
+      <div class="goal-progress" aria-live="polite">
+        <div class="goal-row">
+          <strong id="goalTitle">No goal yet</strong>
+          <span id="goalPercent">0%</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="goalMessage" class="goal-message">Create a goal, then add money as Saved to fill the bar.</p>
+      </div>
+    </section>
+
+    <section class="calendar-panel">
+      <div class="calendar-header">
+        <button class="round-button" id="prevMonth" type="button" aria-label="Previous month">&#8592;</button>
+        <h2 id="monthLabel">Month</h2>
+        <button class="round-button" id="nextMonth" type="button" aria-label="Next month">&#8594;</button>
+      </div>
+
+      <div class="weekdays" aria-hidden="true">
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </section>
+
+    <section class="notes-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Money notes</p>
+          <h2>Stuff nobody wants to forget</h2>
+        </div>
+        <select id="filterPerson" aria-label="Filter by person">
+          <option value="all">Everyone</option>
+        </select>
+      </div>
+      <div id="notesList" class="notes-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
